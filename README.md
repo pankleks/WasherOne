@@ -69,6 +69,19 @@ Schematic and Gerber files are available in `Electronics` folder.
 
 > In new PCB revision, 5V power input pins (as seen in pictures) are exchanged with 4 pairs of VIN/GND pins - their funciton is exacly same (VIN is 5V+). You can use more pins to split power if needed.
 
+### Wiring
+
+Wiring summary collected from the answers given in issues [#4](https://github.com/pankleks/WasherOne/issues/4) and [#6](https://github.com/pankleks/WasherOne/issues/6). For full detail, always check the schematic `Electronics/Schematic_washer_2022-02-19.pdf` and the photos in the `Assembly` folder.
+
+- Power: `VIN` is 5V+, `GND` is ground - together they power the Arduino and the A4988 stepper driver (new PCB revision has several VIN/GND pairs for splitting 5V, see the note above).
+- Mode LEDs (mode indicators) on D2, D3, D4 via 330 ohm resistors - LED positive to the pin, negative to ground. Note: these pins are shared with the A4988 micro-step (MS1-MS3) control pins - see `Arduino/src/Pin.h`.
+- Buttons (left to right: mode, time set, start/stop) on D5, A5, A4. Button pins are pull-up, so pressing a button connects the pin to ground - wire one side of each button to ground, the other side to its pin.
+- A4988 stepper driver: step, dir and enable on the pins defined in `Arduino/src/Pin.h` (`STEP_PIN` 8, `DIR_PIN` 7, `ENABLE_PIN` 12).
+- 7-segment display (TM1637): CLK on A3, DIO on A2.
+- MOSFET gate (fan / UV LEDs) on pin 6 (PWM).
+
+All default pin numbers are defined in `Arduino/src/Pin.h`.
+
 ## Assembly
 
 I'm sorry but I don't have time to write detailed step by step instruction. However, assembly should be fairly simple, please use photos in `Assembly` folder to guide you.
